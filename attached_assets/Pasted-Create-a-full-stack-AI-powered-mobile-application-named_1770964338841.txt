@@ -1,0 +1,118 @@
+Create a full-stack AI-powered mobile application named SonicSearch using the following architecture:
+
+📱 Frontend (Mobile App)
+
+Use React Native (Expo preferred).
+
+The app should allow users to:
+
+Upload audio or video files from their device.
+
+Paste social media links (YouTube, Instagram, Facebook, etc.).
+
+View uploaded media inside the app with playback controls.
+
+Search for keywords inside the media.
+
+View transcript text.
+
+View AI-generated summary.
+
+Implement toast or modal popups for:
+
+Upload success/failure
+
+Processing status
+
+Sensitive content warnings
+
+🖥 Backend (Server)
+
+Use Node.js + Express.js
+
+Create REST APIs for:
+
+File upload
+
+External link processing
+
+Speech-to-text processing
+
+Keyword timestamp extraction
+
+AI summarization
+
+Sensitive word detection
+
+Store media metadata, transcripts, timestamps, and summaries in MongoDB.
+
+Use Multer for file uploads.
+
+Use proper async/await structure.
+
+🤖 AI & ML Features
+
+Integrate a Speech-to-Text API (e.g., Google Speech-to-Text or Whisper) to convert audio/video to transcript.
+
+After transcript generation:
+
+Enable keyword search that returns exact timestamps.
+
+Highlight matching timestamps in playback timeline.
+
+Integrate AI summarization (e.g., GPT-based API) to generate short summary of content.
+
+Implement sensitive content detection:
+
+Scan transcript for predefined sensitive keywords (e.g., password, confidential).
+
+If detected, pause playback just before that timestamp.
+
+Show a confirmation popup asking user whether to continue.
+
+🗄 Database (MongoDB)
+
+Store:
+
+File information
+
+Transcript text
+
+Timestamp index data
+
+Summary
+
+Sensitive word positions
+
+🔒 Additional Requirements
+
+Clean modular folder structure
+
+Proper error handling
+
+Validation for file types and size
+
+Scalable architecture
+
+Clear separation between frontend and backend
+
+Generate:
+
+Complete project folder structure
+
+Backend API code
+
+React Native screens and components
+
+Example environment configuration
+
+README explaining setup steps
+
+
+It’s a mobile app
+
+It uses MERN
+
+It includes AI features
+
+It must generate real backend + frontend structure
