@@ -1,38 +1,74 @@
-import { type User, type InsertUser } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
-export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+export interface TimestampEntry {
+  word: string;
+  start: number;
+  end: number;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+export interface SensitiveWord {
+  word: string;
+  timestamp: number;
+  index: number;
+}
 
-  constructor() {
-    this.users = new Map();
+export interface MediaItem {
+  id: string;
+  title: string;
+  type: "audio" | "video" | "link";
+  sourceUrl?: string;
+  fileName?: string;
+  fileSize?: number;
+  status: "uploading" | "processing" | "completed" | "error";
+  transcript?: string;
+  summary?: string;
+  keywords?: TimestampEntry[];
+  sensitiveWords?: SensitiveWord[];
+  duration?: number;
+  createdAt: string;
+  errorMessage?: string;
+}
+
+class MediaStorage {
+  private items: Map<string, MediaItem> = new Map();
+
+  async create(data: Partial<MediaItem>): Promise<MediaItem> {
+    const id = randomUUID();
+    const item: MediaItem = {
+      id,
+      title: data.title || "Untitled",
+      type: data.type || "audio",
+      sourceUrl: data.sourceUrl,
+      fileName: data.fileName,
+      fileSize: data.fileSize,
+      status: "uploading",
+      createdAt: new Date().toISOString(),
+    };
+    this.items.set(id, item);
+    return item;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async get(id: string): Promise<MediaItem | undefined> {
+    return this.items.get(id);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  async getAll(): Promise<MediaItem[]> {
+    return Array.from(this.items.values()).sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async update(id: string, data: Partial<MediaItem>): Promise<MediaItem | undefined> {
+    const item = this.items.get(id);
+    if (!item) return undefined;
+    const updated = { ...item, ...data };
+    this.items.set(id, updated);
+    return updated;
+  }
+
+  async delete(id: string): Promise<boolean> {
+    return this.items.delete(id);
   }
 }
 
-export const storage = new MemStorage();
+export const mediaStorage = new MediaStorage();
